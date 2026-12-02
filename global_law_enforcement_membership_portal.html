@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07172f">
+<title>Membership | Global Law Enforcement Knowledge Repository</title>
+<style>
+:root{
+  --navy:#07172f; --navy2:#0d2850; --navy3:#12345f;
+  --gold:#e9bd55; --gold2:#f7df9a; --ink:#10213a;
+  --muted:#bdcce0; --line:rgba(129,174,224,.35);
+  --panel:rgba(13,40,80,.78); --white:#f7f9fc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6;
+  background:radial-gradient(ellipse at 15% 0%,#173c6a 0%,transparent 38%),
+             linear-gradient(145deg,#061329,#0a2142 55%,#06152c);
+}
+a{color:inherit}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.topline{height:5px;background:linear-gradient(90deg,#9b7025,var(--gold2),#bd8a2e)}
+header{padding:34px 0 22px}
+.brand{
+  border:1px solid var(--gold);border-radius:22px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(13,39,76,.98),rgba(5,19,41,.98));
+  box-shadow:0 18px 45px rgba(0,0,0,.24)
+}
+.brand-main{display:flex;align-items:center;gap:24px;padding:30px 34px}
+.crest{
+  flex:0 0 88px;width:88px;height:104px;display:grid;place-items:center;
+  color:var(--gold2);border:3px double var(--gold);clip-path:polygon(50% 0,95% 15%,88% 72%,50% 100%,12% 72%,5% 15%);
+  background:rgba(233,189,85,.08);font-size:43px
+}
+.kicker{color:var(--gold2);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:7px 0 3px;color:var(--gold2);font-size:clamp(1.55rem,4vw,2.65rem);line-height:1.1;text-transform:uppercase;letter-spacing:.025em}
+.brand-sub{margin:9px 0 0;color:#e7edf6;font-family:Georgia,serif;font-style:italic}
+.brand-ribbon{
+  padding:13px 20px;text-align:center;color:#17243a;font-weight:900;letter-spacing:.035em;
+  background:linear-gradient(90deg,#b98229,#f2d27e,#b98229)
+}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 30px}
+nav a{
+  flex:1 1 150px;text-align:center;text-decoration:none;padding:13px 18px;
+  border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,#153b69,#0d2749);
+  font-weight:800;transition:.2s
+}
+nav a:hover,nav a.active{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 0 0 2px rgba(233,189,85,.12)}
+nav a.primary{background:linear-gradient(135deg,#f6d987,#c99535);color:#18243a;border-color:#ffe7a8}
+.hero{padding:14px 0 28px}
+.hero h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.13;margin:0 0 12px;color:var(--gold2)}
+.hero p{max-width:780px;color:var(--muted);font-size:1.08rem;margin:0}
+.section{margin:24px 0;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+h2.section-title{font-size:1.55rem;color:var(--gold2);margin:0;line-height:1.2}
+.section-intro{color:var(--muted);margin:7px 0 0}
+.pill{display:inline-block;border:1px solid rgba(233,189,85,.6);color:var(--gold2);border-radius:99px;padding:5px 11px;font-size:.78rem;font-weight:800;letter-spacing:.04em}
+.roster{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:14px}
+.roster th{background:#173b67;color:var(--gold2);text-align:left;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.roster th,.roster td{padding:14px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+.roster tr:last-child td{border-bottom:0}
+.roster td{background:rgba(5,19,41,.3)}
+.roster td:last-child,.roster th:last-child{text-align:right;white-space:nowrap;font-weight:800}
+.roster .name{font-weight:800;color:#fff}
+.roster .designation{color:var(--muted);font-size:.92rem}
+.roster .share{color:var(--gold2);font-size:1.05rem}
+.roster tr.honorary td{background:rgba(233,189,85,.08)}
+.status{display:inline-block;margin-top:5px;font-size:.76rem;color:#f4d68c}
+.note{margin:16px 0 0;color:var(--muted);font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{padding:17px;border:1px solid var(--line);border-radius:13px;background:rgba(5,19,41,.42)}
+.stat strong{display:block;font-size:1.55rem;color:var(--gold2)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.fee-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.fee-card{padding:23px;border-radius:16px;border:1px solid rgba(233,189,85,.55);background:linear-gradient(145deg,rgba(30,65,105,.8),rgba(7,23,47,.8))}
+.fee-amount{font-size:clamp(2.2rem,5vw,3.3rem);font-weight:900;color:var(--gold2);line-height:1.1}
+.fee-card h3{margin:0 0 8px;color:var(--gold2)}
+.fee-card p{color:var(--muted);margin:9px 0 0}
+.fee-list{padding-left:20px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-weight:800;color:#f2dda7;font-size:.92rem}
+input,select,textarea{
+  width:100%;padding:13px 14px;border:1px solid #5479a5;border-radius:10px;
+  background:#071a35;color:#fff;font:inherit;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,189,85,.14)}
+input::placeholder,textarea::placeholder{color:#8298b4}
+textarea{min-height:112px;resize:vertical}
+.checkline{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:.9rem}
+.checkline input{width:auto;margin-top:5px;accent-color:#d8a843}
+button{
+  border:0;border-radius:11px;padding:15px 22px;font-size:1.05rem;font-weight:900;
+  color:#17243a;background:linear-gradient(90deg,#f4d783,#c99435);cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.2);transition:.2s
+}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+.success{display:none;padding:18px;border:1px solid #72c59a;border-radius:12px;background:rgba(24,105,69,.2);color:#d9ffe9;font-weight:700}
+.success.show{display:block}
+.smallprint{font-size:.82rem;color:#9fb2ca}
+footer{padding:28px 0 42px;text-align:center;color:#9fb2ca;font-size:.85rem}
+footer strong{color:var(--gold2)}
+@media(max-width:720px){
+ .brand-main{padding:23px 18px;gap:15px}.crest{width:66px;height:82px;flex-basis:66px;font-size:32px}
+ .section{padding:20px 16px}.fee-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ form{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .roster th,.roster td{padding:11px 9px;font-size:.88rem}
+ .roster th:last-child,.roster td:last-child{white-space:normal}
+}
+@media(max-width:420px){.kicker{font-size:.65rem}.roster th{font-size:.7rem}.roster td{font-size:.82rem}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header class="wrap">
+  <div class="brand">
+    <div class="brand-main">
+      <div class="crest" aria-hidden="true">⚖</div>
+      <div>
+        <div class="kicker">Police Doctrines · Investigative Standards · Professional Learning</div>
+        <h1>Global Law Enforcement<br>Knowledge Repository</h1>
+        <p class="brand-sub">Knowledge · Integrity · Accountability · Public Service</p>
+      </div>
+    </div>
+    <div class="brand-ribbon">MEMBERSHIP INFORMATION &amp; APPLICATION PORTAL</div>
+  </div>
+  <nav aria-label="Main navigation">
+    <a href="#overview" class="primary">Membership</a>
+    <a href="#roster">Information Roster</a>
+    <a href="#fees">Membership Fee</a>
+    <a href="#application">Apply Now</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="overview">
+    <div class="kicker">Official membership information</div>
+    <h2>Join a repository dedicated to professional knowledge and standards.</h2>
+    <p>This portal presents the membership information roster, the stated revenue-share figures and eligibility information, membership fee terms, and an application form for prospective members.</p>
+  </section>
+
+  <section class="section" id="roster">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Membership Information Roster</h2>
+        <p class="section-intro">Names, committee designations and stated revenue-share percentages.</p>
+      </div>
+      <span class="pill">INFORMATION REGISTER</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="roster">
+        <thead><tr><th style="width:34%">Name</th><th>Designation</th><th>Revenue share</th></tr></thead>
+        <tbody>
+          <tr><td class="name">Oliver Bennett</td><td><span class="designation">Chair – Governance</span></td><td class="share">10%</td></tr>
+          <tr><td class="name">Thomas Fletcher</td><td><span class="designation">Doctrine &amp; Standards</span></td><td class="share">5%</td></tr>
+          <tr><td class="name">George Whitmore</td><td><span class="designation">Member Services</span></td><td class="share">15%</td></tr>
+          <tr><td class="name">Henry Wallace</td><td><span class="designation">Digital Repository</span></td><td class="share">7%</td></tr>
+          <tr><td class="name">Charlie Hughes</td><td><span class="designation">Deputy Chair</span></td><td class="share">10%</td></tr>
+          <tr><td class="name">Emilia Clark</td><td><span class="designation">Learning Resources</span></td><td class="share">15%</td></tr>
+          <tr><td class="name">Isabel Baldwin</td><td><span class="designation">Safeguarding &amp; Ethics</span></td><td class="share">10%</td></tr>
+          <tr><td class="name">Eleanor</td><td><span class="designation">Quality &amp; Review</span></td><td class="share">10%</td></tr>
+          <tr class="honorary">
+            <td class="name">Ranjit Biswas</td>
+            <td><span class="designation">Honorary</span><br><span class="status">Designation not decided to date</span></td>
+            <td><span class="share">17% eligible</span><br><span class="status">No share allotted</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>Ranjit Biswas — honorary status:</strong> He is recorded as eligible for 17%. As he has not applied for membership, no revenue share has been allotted to him at this time. His designation remains undecided.</p>
+    <div class="stats">
+      <div class="stat"><strong>82%</strong><span>Shares listed for the eight named roster members</span></div>
+      <div class="stat"><strong>17%</strong><span>Honorary eligibility noted; not allotted</span></div>
+      <div class="stat"><strong>1%</strong><span>Not specified in the supplied roster</span></div>
+    </div>
+    <p class="smallprint">Percentages and descriptions above are reproduced from the information supplied for this page. They should be confirmed in the organisation’s governing documents and any applicable written agreements before being treated as binding financial entitlements.</p>
+  </section>
+
+  <section class="section" id="fees">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Membership Fee &amp; Refund Information</h2>
+        <p class="section-intro">Membership application fee details.</p>
+      </div>
+      <span class="pill">MEMBERSHIP TERMS</span>
+    </div>
+    <div class="fee-grid">
+      <div class="fee-card">
+        <h3>Membership fee</h3>
+        <div class="fee-amount">US$2,000</div>
+        <p>Stated membership fee, refundable after one year.</p>
+      </div>
+      <div class="fee-card">
+        <h3>Important information</h3>
+        <ul class="fee-list">
+          <li>Submit the application form with accurate details.</li>
+          <li>Applications are subject to review and processing.</li>
+          <li>The stated fee is refundable after one year.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="smallprint">The refund timing and any conditions, deductions or process should be set out in the organisation’s written membership terms and acknowledged by the applicant before payment is collected.</p>
+  </section>
+
+  <section class="section" id="application">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Membership Application Form</h2>
+        <p class="section-intro">Complete the details below to submit an application for processing.</p>
+      </div>
+      <span class="pill">APPLICATION</span>
+    </div>
+    <div id="successMessage" class="success" role="status" aria-live="polite">
+      Your application has been received and will be processed. Thank you for applying to the Global Law Enforcement Knowledge Repository.
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" id="downloadCopy" style="background:linear-gradient(90deg,#dce8f5,#9fb9d7)">Download application copy</button>
+        <button type="button" id="newApplication" style="background:transparent;color:#f7df9a;border:1px solid #d8b45d;box-shadow:none">Start a new application</button>
+      </div>
+    </div>
+    <form id="membershipForm">
+      <div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Enter your full name"></div>
+      <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+      <div class="field"><label for="phone">Contact number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Include country code"></div>
+      <div class="field"><label for="country">Country *</label><input id="country" name="country" autocomplete="country-name" required placeholder="Country of residence"></div>
+      <div class="field"><label for="profession">Profession / organisation</label><input id="profession" name="profession" placeholder="Your professional background"></div>
+      <div class="field"><label for="membershipType">Membership category *</label>
+        <select id="membershipType" name="membershipType" required>
+          <option value="">Select a category</option><option>Professional Member</option><option>Institutional Member</option><option>Associate Member</option><option>Honorary (subject to approval)</option>
+        </select>
+      </div>
+      <div class="field full"><label for="credentials">Qualifications and professional credentials *</label><textarea id="credentials" name="credentials" required placeholder="Briefly outline relevant qualifications, experience and credentials"></textarea></div>
+      <div class="field full"><label for="reason">Reason for applying</label><textarea id="reason" name="reason" placeholder="Tell us about your interest in the repository"></textarea></div>
+      <div class="field full">
+        <label class="checkline"><input type="checkbox" id="confirm" required><span>I confirm that the information provided is accurate and understand that this application will be reviewed and processed. *</span></label>
+      </div>
+      <div class="field full">
+        <button type="submit">Submit Membership Application&nbsp; →</button>
+        <p class="smallprint">Fields marked * are required. This demonstration form displays a confirmation in this browser; it does not send or store application data on a server.</p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <strong>Global Law Enforcement Knowledge Repository</strong><br>
+  Knowledge · Integrity · Accountability · Public Service
+</footer>
+<script>
+(function(){
+  const form = document.getElementById('membershipForm');
+  const success = document.getElementById('successMessage');
+  const storageKey = 'glekr_membership_application';
+  let latestApplication = null;
+
+  // All header navigation items are real in-page links; this adds a clear active state.
+  const navLinks = Array.from(document.querySelectorAll('nav a'));
+  function setActiveLink(){
+    const current = location.hash || '#overview';
+    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === current));
+  }
+  window.addEventListener('hashchange', setActiveLink);
+  setActiveLink();
+
+  form.addEventListener('submit', function(event){
+    event.preventDefault();
+    if(!form.reportValidity()) return;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.submittedAt = new Date().toISOString();
+    data.organisation = 'Global Law Enforcement Knowledge Repository';
+    latestApplication = data;
+
+    // Save on this device/browser only. No information is transmitted to a server.
+    try { localStorage.setItem(storageKey, JSON.stringify(data)); }
+    catch(err) { /* Download remains available if browser storage is disabled. */ }
+
+    success.classList.add('show');
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+    form.reset();
+  });
+
+  document.getElementById('downloadCopy').addEventListener('click', function(){
+    if(!latestApplication){
+      try { latestApplication = JSON.parse(localStorage.getItem(storageKey) || 'null'); }
+      catch(err) { latestApplication = null; }
+    }
+    if(!latestApplication){
+      alert('No submitted application is available in this browser yet.');
+      return;
+    }
+    const blob = new Blob([JSON.stringify(latestApplication, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'membership-application-copy.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('newApplication').addEventListener('click', function(){
+    success.classList.remove('show');
+    form.reset();
+    document.getElementById('application').scrollIntoView({behavior:'smooth', block:'start'});
+    document.getElementById('fullName').focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>
